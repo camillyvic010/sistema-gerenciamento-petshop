@@ -125,8 +125,10 @@ public class ClienteJPanel extends javax.swing.JPanel {
         cancelarJButton.addActionListener(this::cancelarJButtonActionPerformed);
 
         editarJButton.setText("Editar");
+        editarJButton.addActionListener(this::editarJButtonActionPerformed);
 
         excluirJButton.setText("Excluir");
+        excluirJButton.addActionListener(this::excluirJButtonActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -228,9 +230,40 @@ public class ClienteJPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
         idJTextField.setText("");
         nomeJTextField.setText("");
-        cpfJFormattedTextField.setText("");
-        telefoneJFormattedTextField.setText("");
+        cpfJFormattedTextField.setValue(null);
+        telefoneJFormattedTextField.setValue(null);
     }//GEN-LAST:event_cancelarJButtonActionPerformed
+
+    private void editarJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editarJButtonActionPerformed
+        // TODO add your handling code here:
+        int qtdlinhas = clienteJTable.getSelectedRowCount();
+        if(qtdlinhas == 1) {
+            int linha = clienteJTable.getSelectedRow();
+            idJTextField.setText(clienteJTable.getValueAt(linha, 0) + "");
+            nomeJTextField.setText(clienteJTable.getValueAt(linha, 1) + "");
+            telefoneJFormattedTextField.setText(clienteJTable.getValueAt(linha, 2) + "");
+            cpfJFormattedTextField.setText(clienteJTable.getValueAt(linha, 3) + "");
+        } else {
+            JOptionPane.showMessageDialog(this, "Selecione apenas um registro.");
+        }
+        
+    }//GEN-LAST:event_editarJButtonActionPerformed
+
+    private void excluirJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_excluirJButtonActionPerformed
+        // TODO add your handling code here:
+        int qtdlinhas = clienteJTable.getSelectedRowCount();
+        if(qtdlinhas > 0) {
+            int[] linhas = clienteJTable.getSelectedRows();
+            for (int i = 0; i < linhas.length; i++) {
+                String id = clienteJTable.getValueAt(linhas[i], 0) + "";
+                service.deletar(id);
+            }
+            JOptionPane.showMessageDialog(this, "Deletado com sucesso!");
+            carregarTabela();
+        } else {
+            JOptionPane.showMessageDialog(this, "Selecione pelo menos um registro.");
+        }
+    }//GEN-LAST:event_excluirJButtonActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

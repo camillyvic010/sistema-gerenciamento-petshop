@@ -6,6 +6,8 @@ package br.ufmt.gerenciamentopetshop.persistencia.repository.postgresql;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.PreparedStatement;
 
 /**
  *
@@ -17,7 +19,7 @@ public class BancoDados {
     
     public void abrirConexao(){
         try {
-            conexao = DriverManager.getConnection("jdbc:postgresql://localhost:5432/db", "postgres", "123456");
+            conexao = DriverManager.getConnection("jdbc:postgresql://localhost:5433/PetShop", "postgres", "123456");
         } catch (Exception erro){
             erro.printStackTrace();
             throw new RuntimeException("Falha na conexão!");
@@ -31,6 +33,56 @@ public class BancoDados {
             erro.printStackTrace();
             throw new RuntimeException("Falha na conexão!");
         }
+    }
+    
+    public void executarSql(String sql) {
+        abrirConexao();
+        try {
+            conexao.createStatement().execute(sql);
+        } catch (Exception erro) {
+            erro.printStackTrace();
+            throw new RuntimeException("Erro ao executar comando SQL!");
+        } finally {
+            fecharConexao();
+        }
+        
+    }
+    
+    public void executarSql(String sql, Object... valores) {
+        abrirConexao();
+        try {
+            PreparedStatement pstm = conexao.prepareStatement(sql);
+        
+            for (int i = 0; i < valores.length; i++) {
+            pstm.setObject(i + 1, valores[i]);
+            }
+        
+            pstm.execute();
+        } catch (Exception erro) {
+            erro.printStackTrace();
+            throw new RuntimeException("Erro ao executar comando SQL!");
+        } finally {
+            fecharConexao();
+        }
+    }
+    
+    
+    public ResultSet executarConsulta(String sql) {
+        abrirConexao();
+        try {
+            return conexao.createStatement().executeQuery(sql);
+        } catch (Exception erro) {
+            erro.printStackTrace();
+            throw new RuntimeException ("Erro ao executar comando SQL!");
+        } 
+    }
+
+    public Connection getConexao() {
+        return conexao;
+    }
+
+    public void setConexao(Connection conexao) {
+        this.conexao = conexao;
     }
     
 }

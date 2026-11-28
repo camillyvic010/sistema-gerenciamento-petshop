@@ -6,7 +6,6 @@ package br.ufmt.gerenciamentopetshop.persistencia.repository.postgresql;
 
 import br.ufmt.gerenciamentopetshop.persistencia.entidade.Cliente;
 import br.ufmt.gerenciamentopetshop.persistencia.repository.ClienteRepository;
-import java.sql.Connection;
 import java.util.List;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -18,36 +17,32 @@ import java.util.ArrayList;
  */
 public class ClienteRepositoryImplPg implements ClienteRepository {
 
-    private Connection conexao;
-    public BancoDados banco;
+    public BancoDados banco = new BancoDados();
     
     @Override
     public void inserir(Cliente cliente) {
-        banco.abrirConexao();
         
-        String sql = "INSERT INTO cliente (nome, cpf, telefone, email) VALUES (";
+        String sql = "INSERT INTO cliente (nome, cpf, telefone) VALUES (";
         sql = sql + "'" + cliente.getNome() + "', ";
         sql = sql + "'" + cliente.getCpf() + "', ";
-        sql = sql + "'" + cliente.getTelefone()+ "', ";
+        sql = sql + "'" + cliente.getTelefone()+ "');";
         System.out.println(sql);
         try {
-            conexao.createStatement().execute(sql);
+            banco.executarSql(sql);
         } catch (Exception erro){
             erro.printStackTrace();
             throw new RuntimeException("Erro ao salvar!");
         }
-        banco.fecharConexao();
     }
 
     @Override
     public List<Cliente> buscar() {
         List<Cliente> lista = new ArrayList<>();
-        banco.abrirConexao();
         
         String sql = "SELECT * FROM cliente;";
         System.out.println(sql);
         try {
-            ResultSet rs = conexao.createStatement().executeQuery(sql);
+            ResultSet rs = banco.executarConsulta(sql);
             while(rs.next()){
                 Cliente c = new Cliente();
                 c.setNome(rs.getString("nome"));
@@ -61,48 +56,24 @@ public class ClienteRepositoryImplPg implements ClienteRepository {
         } catch (Exception erro){
             erro.printStackTrace();
             throw new RuntimeException("Erro ao buscar!");
+        } finally {
+            banco.fecharConexao();
         }
-        banco.fecharConexao();
         return lista;
     }
 
     @Override
     public void alterar(Cliente cliente) {
-        banco.abrirConexao();
         
-        String sql = "UPDATE cliente SET nome = ?, cpf = ?, telefone = ?, email = ? WHERE id = ?;";
-        try {
-            PreparedStatement pstm = conexao.prepareStatement(sql);
-            pstm.setString(1, cliente.getNome());
-            pstm.setString(2, cliente.getCpf());
-            pstm.setString(3, cliente.getTelefone());
-            pstm.setInt(4, cliente.getId());
-            
-            pstm.execute();
-        } catch (Exception erro){
-            erro.printStackTrace();
-            throw new RuntimeException("Erro ao salvar!");
-        }
-        
-        banco.fecharConexao();
+        String sql = "UPDATE cliente SET nome = ?, cpf = ?, telefone = ? WHERE id = ?;";
+        banco.executarSql(sql, cliente.getNome(), cliente.getCpf(), cliente.getTelefone(), cliente.getId());
     }
 
     @Override
     public void deletar(Cliente cliente) {
-        banco.abrirConexao();
         
         String sql = "DELETE FROM cliente WHERE id = ?;";
-        try {
-            PreparedStatement pstm = conexao.prepareStatement(sql);
-            pstm.setInt(1, cliente.getId());
-            
-            pstm.execute();
-        } catch (Exception erro){
-            erro.printStackTrace();
-            throw new RuntimeException("Erro ao deletar!");
-        }
-        
-        banco.fecharConexao();
+        banco.executarSql(sql, cliente.getId());
     }
     
 }

@@ -8,6 +8,7 @@ import br.ufmt.gerenciamentopetshop.service.ClienteService;
 import br.ufmt.gerenciamentopetshop.service.ServiceAbstractFactory;
 import br.ufmt.gerenciamentopetshop.service.dto.ClienteDTO;
 import java.util.List;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -206,6 +207,20 @@ public class ClienteJPanel extends javax.swing.JPanel {
 
     private void salvarJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_salvarJButtonActionPerformed
         // TODO add your handling code here:
+        ClienteDTO dto = new ClienteDTO();
+        dto.setCpf(cpfJFormattedTextField.getText());
+        dto.setId(idJTextField.getText());
+        dto.setNome(nomeJTextField.getText());
+        dto.setTelefone(telefoneJFormattedTextField.getText());
+        try {
+            service.salvar(dto);
+            JOptionPane.showMessageDialog(this, "Salvo com Sucesso!!!!");
+            cancelarJButtonActionPerformed(evt);
+            carregarTabela();
+        } catch (RuntimeException erro) {
+            JOptionPane.showMessageDialog(this, erro.getMessage());
+            erro.printStackTrace();
+        }
         
     }//GEN-LAST:event_salvarJButtonActionPerformed
 

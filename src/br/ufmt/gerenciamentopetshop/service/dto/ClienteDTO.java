@@ -9,16 +9,16 @@ package br.ufmt.gerenciamentopetshop.service.dto;
  * @author aconf
  */
 public class ClienteDTO {
-    private int id;
+    private String id;
     private String nome;
     private String telefone;
     private String cpf;
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 

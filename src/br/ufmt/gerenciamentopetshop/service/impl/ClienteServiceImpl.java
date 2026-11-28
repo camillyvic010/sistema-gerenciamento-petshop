@@ -18,6 +18,20 @@ public class ClienteServiceImpl implements ClienteService {
 
     private ClienteRepository repository = RepositoryAbstractFactory.criarClienteRepository();
     
+    private void validar(ClienteDTO dto) {
+        if(dto.getNome() == null || dto.getNome().equals("")) {
+            throw new RuntimeException("O campo nome não pode estar vazio");
+        }
+        
+        if(dto.getCpf() == null || dto.getCpf().equals("")) {
+            throw new RuntimeException("O campo CPF não pode estar vazio");
+        }
+        
+        if(dto.getTelefone() == null || dto.getTelefone().equals("")) {
+            throw new RuntimeException("O campo telefone não pode estar vazio");
+        }
+    }
+    
     @Override
     public void salvar(ClienteDTO dto) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody

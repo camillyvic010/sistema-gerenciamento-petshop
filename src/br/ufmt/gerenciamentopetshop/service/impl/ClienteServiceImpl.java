@@ -4,6 +4,7 @@
  */
 package br.ufmt.gerenciamentopetshop.service.impl;
 
+import br.ufmt.gerenciamentopetshop.persistencia.entidade.Cliente;
 import br.ufmt.gerenciamentopetshop.persistencia.repository.ClienteRepository;
 import br.ufmt.gerenciamentopetshop.persistencia.repository.RepositoryAbstractFactory;
 import br.ufmt.gerenciamentopetshop.service.ClienteService;
@@ -30,6 +31,32 @@ public class ClienteServiceImpl implements ClienteService {
         if(dto.getTelefone() == null || dto.getTelefone().equals("")) {
             throw new RuntimeException("O campo telefone não pode estar vazio");
         }
+    }
+    
+    private Cliente mapear(ClienteDTO dto){
+        Cliente cliente = new Cliente();
+        cliente.setCpf(dto.getCpf());
+        cliente.setNome(dto.getNome());
+        cliente.setTelefone(dto.getTelefone());
+        
+        try {
+            int id = Integer.parseInt(dto.getId());
+            cliente.setId(id);
+        } catch (NumberFormatException erro){
+            System.out.println("Novo cadastro (Sem ID)");
+        }
+        
+        return cliente;
+    }
+    
+    private ClienteDTO mapear(Cliente c) {
+        ClienteDTO dto = new ClienteDTO();
+        dto.setCpf(c.getCpf());
+        dto.setNome(c.getNome());
+        dto.setTelefone(c.getTelefone());
+        dto.setId(c.getId() + "");
+        
+        return dto;
     }
     
     @Override

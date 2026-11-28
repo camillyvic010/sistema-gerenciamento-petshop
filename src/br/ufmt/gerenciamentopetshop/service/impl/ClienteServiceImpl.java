@@ -9,6 +9,7 @@ import br.ufmt.gerenciamentopetshop.persistencia.repository.ClienteRepository;
 import br.ufmt.gerenciamentopetshop.persistencia.repository.RepositoryAbstractFactory;
 import br.ufmt.gerenciamentopetshop.service.ClienteService;
 import br.ufmt.gerenciamentopetshop.service.dto.ClienteDTO;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -61,17 +62,35 @@ public class ClienteServiceImpl implements ClienteService {
     
     @Override
     public void salvar(ClienteDTO dto) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        validar(dto);
+        
+        Cliente cliente = mapear(dto);
+        if (cliente.getId() > 0) {
+            repository.alterar(cliente);
+        } else {
+            repository.inserir(cliente);
+        }
+        
+        System.out.println("Salvo!!!");
     }
 
     @Override
     public List<ClienteDTO> buscarTodos() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        List<ClienteDTO> lista = new ArrayList<>();
+        List<Cliente> banco = repository.buscar();
+        
+        for (Cliente cliente : banco) {
+            lista.add(mapear(cliente));
+        }
+        
+        return lista;
     }
 
     @Override
     public void deletar(String id) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        Cliente cliente = new Cliente();
+        cliente.setId(Integer.parseInt(id));
+        repository.deletar(cliente);
     }
     
 }

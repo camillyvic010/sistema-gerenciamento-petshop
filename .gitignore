@@ -1,0 +1,21 @@
+# Arquivos compilados do Java
+*.class
+*.jar
+*.war
+*.ear
+
+# Pastas de build e distribuição (NetBeans Ant e Maven)
+/build/
+/dist/
+/target/
+nbbuild/
+nbdist/
+
+# Configurações locais e privadas do NetBeans
+/nbproject/private/
+.nb-gradle/
+
+# Arquivos de sistema operacional (Windows / macOS)
+Thumbs.db
+Desktop.ini
+.DS_Store

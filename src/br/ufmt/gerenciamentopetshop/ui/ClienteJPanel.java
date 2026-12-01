@@ -199,7 +199,7 @@ public class ClienteJPanel extends javax.swing.JPanel {
                         .addComponent(editarJButton)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(excluirJButton)
-                        .addGap(0, 200, Short.MAX_VALUE))))
+                        .addGap(0, 197, Short.MAX_VALUE))))
         );
     }// </editor-fold>//GEN-END:initComponents
 

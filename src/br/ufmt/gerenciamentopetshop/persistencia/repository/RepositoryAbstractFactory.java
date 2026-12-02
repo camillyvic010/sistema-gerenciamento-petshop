@@ -5,6 +5,7 @@
 package br.ufmt.gerenciamentopetshop.persistencia.repository;
 
 import br.ufmt.gerenciamentopetshop.persistencia.repository.postgresql.ClienteRepositoryImplPg;
+import br.ufmt.gerenciamentopetshop.persistencia.repository.postgresql.FuncionarioRepositoryImplPg;
 
 /**
  *
@@ -14,6 +15,10 @@ public class RepositoryAbstractFactory {
     
     public static ClienteRepository criarClienteRepository() {
         return new ClienteRepositoryImplPg();
+    }
+    
+    public static FuncionarioRepository criarFuncionarioRepository() {
+        return new FuncionarioRepositoryImplPg();
     }
     
 }

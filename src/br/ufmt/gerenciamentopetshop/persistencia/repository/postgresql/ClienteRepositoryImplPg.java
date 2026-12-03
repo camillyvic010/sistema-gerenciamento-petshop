@@ -7,7 +7,6 @@ package br.ufmt.gerenciamentopetshop.persistencia.repository.postgresql;
 import br.ufmt.gerenciamentopetshop.persistencia.entidade.Cliente;
 import br.ufmt.gerenciamentopetshop.persistencia.repository.ClienteRepository;
 import java.util.List;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 

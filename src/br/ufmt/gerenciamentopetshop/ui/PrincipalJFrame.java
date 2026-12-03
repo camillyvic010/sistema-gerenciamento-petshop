@@ -32,7 +32,7 @@ public class PrincipalJFrame extends javax.swing.JFrame {
         menu = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         clienteJMenuItem = new javax.swing.JMenuItem();
-        funcionarioJMenuItem1 = new javax.swing.JMenuItem();
+        funcionarioJMenuItem = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -44,8 +44,9 @@ public class PrincipalJFrame extends javax.swing.JFrame {
         clienteJMenuItem.addActionListener(this::clienteJMenuItemActionPerformed);
         jMenu1.add(clienteJMenuItem);
 
-        funcionarioJMenuItem1.setText("Funcionário");
-        jMenu1.add(funcionarioJMenuItem1);
+        funcionarioJMenuItem.setText("Funcionário");
+        funcionarioJMenuItem.addActionListener(this::funcionarioJMenuItemActionPerformed);
+        jMenu1.add(funcionarioJMenuItem);
 
         menu.add(jMenu1);
 
@@ -73,6 +74,14 @@ public class PrincipalJFrame extends javax.swing.JFrame {
         conteudoJPanel.setVisible(false);
         conteudoJPanel.setVisible(true);
     }//GEN-LAST:event_clienteJMenuItemActionPerformed
+
+    private void funcionarioJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_funcionarioJMenuItemActionPerformed
+        // TODO add your handling code here:
+        conteudoJPanel.removeAll();
+        conteudoJPanel.add(new FuncionarioJPanel());
+        conteudoJPanel.setVisible(false);
+        conteudoJPanel.setVisible(true);
+    }//GEN-LAST:event_funcionarioJMenuItemActionPerformed
 
     /**
      * @param args the command line arguments
@@ -102,7 +111,7 @@ public class PrincipalJFrame extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenuItem clienteJMenuItem;
     private javax.swing.JPanel conteudoJPanel;
-    private javax.swing.JMenuItem funcionarioJMenuItem1;
+    private javax.swing.JMenuItem funcionarioJMenuItem;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenuBar menu;
     // End of variables declaration//GEN-END:variables

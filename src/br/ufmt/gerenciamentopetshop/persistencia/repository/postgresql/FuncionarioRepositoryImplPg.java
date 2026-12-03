@@ -18,7 +18,17 @@ public class FuncionarioRepositoryImplPg implements FuncionarioRepository {
 
     @Override
     public void inserir(Funcionario funcionario) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        String sql = "INSERT INTO funcionario (nome, cargo, telefone) VALUES (";
+        sql = sql + "'" + funcionario.getNome() + "', ";
+        sql = sql + "'" + funcionario.getCargo() + "', ";
+        sql = sql + "'" + funcionario.getTelefone()+ "');";
+        System.out.println(sql);
+        try {
+            banco.executarSql(sql);
+        } catch (Exception erro){
+            erro.printStackTrace();
+            throw new RuntimeException("Erro ao salvar!");
+        }
     }
 
     @Override

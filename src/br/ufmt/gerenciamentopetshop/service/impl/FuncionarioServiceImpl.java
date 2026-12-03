@@ -6,6 +6,7 @@ package br.ufmt.gerenciamentopetshop.service.impl;
 
 import br.ufmt.gerenciamentopetshop.persistencia.entidade.Funcionario;
 import br.ufmt.gerenciamentopetshop.persistencia.repository.FuncionarioRepository;
+import br.ufmt.gerenciamentopetshop.persistencia.repository.RepositoryAbstractFactory;
 import br.ufmt.gerenciamentopetshop.service.FuncionarioService;
 import br.ufmt.gerenciamentopetshop.service.dto.FuncionarioDTO;
 import java.util.ArrayList;
@@ -17,7 +18,7 @@ import java.util.List;
  */
 public class FuncionarioServiceImpl implements FuncionarioService {
     
-    private FuncionarioRepository repository;
+    private FuncionarioRepository repository = RepositoryAbstractFactory.criarFuncionarioRepository();
     
     private void validar(FuncionarioDTO dto) {
         if (dto.getNome() == null || dto.getNome().equals("")) {

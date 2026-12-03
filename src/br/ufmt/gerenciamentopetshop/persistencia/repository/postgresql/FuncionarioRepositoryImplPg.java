@@ -6,7 +6,9 @@ package br.ufmt.gerenciamentopetshop.persistencia.repository.postgresql;
 
 import br.ufmt.gerenciamentopetshop.persistencia.entidade.Funcionario;
 import br.ufmt.gerenciamentopetshop.persistencia.repository.FuncionarioRepository;
+import java.util.ArrayList;
 import java.util.List;
+import java.sql.ResultSet;
 
 /**
  *
@@ -33,17 +35,41 @@ public class FuncionarioRepositoryImplPg implements FuncionarioRepository {
 
     @Override
     public List<Funcionario> buscar() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+         List<Funcionario> lista = new ArrayList<>();
+        
+        String sql = "SELECT * FROM funcionario;";
+        System.out.println(sql);
+        try {
+            ResultSet rs = banco.executarConsulta(sql);
+            while(rs.next()){
+                Funcionario f = new Funcionario();
+                f.setNome(rs.getString("nome"));
+                f.setCargo(rs.getString("cargo"));
+                f.setTelefone(rs.getString("telefone"));
+                f.setId(rs.getInt("id"));
+                
+                lista.add(f);
+                
+            }
+        } catch (Exception erro){
+            erro.printStackTrace();
+            throw new RuntimeException("Erro ao buscar!");
+        } finally {
+            banco.fecharConexao();
+        }
+        return lista;
     }
 
     @Override
     public void alterar(Funcionario funcionario) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        String sql = "UPDATE funcionario SET nome = ?, cargo = ?, telefone = ? WHERE id = ?;";
+        banco.executarSql(sql, funcionario.getNome(), funcionario.getCargo(), funcionario.getTelefone(), funcionario.getId());
     }
 
     @Override
     public void deletar(Funcionario funcionario) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        String sql = "DELETE FROM funcionario WHERE id = ?;";
+        banco.executarSql(sql, funcionario.getId());
     }
     
     

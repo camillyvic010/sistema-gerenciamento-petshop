@@ -21,16 +21,16 @@ public class FuncionarioServiceImpl implements FuncionarioService {
     private FuncionarioRepository repository = RepositoryAbstractFactory.criarFuncionarioRepository();
     
     private void validar(FuncionarioDTO dto) {
-        if (dto.getNome() == null || dto.getNome().equals("")) {
+        if (dto.getNome() == null || dto.getNome().trim().isEmpty()) {
             throw new RuntimeException("O campo nome não pode estar vazio");
         } 
         
         
-        if(dto.getTelefone() == null || dto.getTelefone().equals("")) {
+        if(dto.getTelefone() == null || dto.getTelefone().trim().isEmpty()) {
             throw new RuntimeException("O campo telefone não pode estar vazio");
         }
         
-        if(dto.getCargo() == null || dto.getCargo().equals("")) {
+        if(dto.getCargo() == null || dto.getCargo().trim().isEmpty()) {
             throw new RuntimeException("O campo cargo não pode estar vazio");
         }
     }

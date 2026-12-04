@@ -21,15 +21,15 @@ public class ClienteServiceImpl implements ClienteService {
     private ClienteRepository repository = RepositoryAbstractFactory.criarClienteRepository();
     
     private void validar(ClienteDTO dto) {
-        if(dto.getNome() == null || dto.getNome().equals("")) {
+        if(dto.getNome() == null || dto.getNome().trim().isEmpty()) {
             throw new RuntimeException("O campo nome não pode estar vazio");
         }
         
-        if(dto.getCpf() == null || dto.getCpf().equals("")) {
+        if(dto.getCpf() == null || dto.getCpf().trim().isEmpty()) {
             throw new RuntimeException("O campo CPF não pode estar vazio");
         }
         
-        if(dto.getTelefone() == null || dto.getTelefone().equals("")) {
+        if(dto.getTelefone() == null || dto.getTelefone().trim().isEmpty()) {
             throw new RuntimeException("O campo telefone não pode estar vazio");
         }
     }

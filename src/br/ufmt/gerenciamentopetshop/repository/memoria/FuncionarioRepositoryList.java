@@ -41,7 +41,7 @@ public class FuncionarioRepositoryList implements FuncionarioRepository {
 
     @Override
     public void deletar(Funcionario funcionario) {
-    System.out.println("Deletando cliente.");
+    System.out.println("Deletando funcionário.");
         for (int i = 0; i < banco.size(); i++) {
             if (funcionario.getId() == banco.get(i).getId()) {
                 banco.remove(i);

@@ -29,26 +29,49 @@ public class PrincipalJFrame extends javax.swing.JFrame {
     private void initComponents() {
 
         conteudoJPanel = new javax.swing.JPanel();
+        agendamentoJButton = new javax.swing.JButton();
         menu = new javax.swing.JMenuBar();
-        jMenu1 = new javax.swing.JMenu();
+        usuarioJMenu = new javax.swing.JMenu();
         clienteJMenuItem = new javax.swing.JMenuItem();
         funcionarioJMenuItem = new javax.swing.JMenuItem();
+        catalogoJMenu = new javax.swing.JMenu();
+        servicoJMenuItem = new javax.swing.JMenuItem();
+        petJMenu = new javax.swing.JMenu();
+        petJMenuItem = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        conteudoJPanel.setLayout(new java.awt.BorderLayout());
+        conteudoJPanel.setLayout(new java.awt.GridBagLayout());
 
-        jMenu1.setText("File");
+        agendamentoJButton.setText("Agendamentos");
+        conteudoJPanel.add(agendamentoJButton, new java.awt.GridBagConstraints());
+
+        usuarioJMenu.setText("Usuário");
 
         clienteJMenuItem.setText("Cliente");
         clienteJMenuItem.addActionListener(this::clienteJMenuItemActionPerformed);
-        jMenu1.add(clienteJMenuItem);
+        usuarioJMenu.add(clienteJMenuItem);
 
         funcionarioJMenuItem.setText("Funcionário");
         funcionarioJMenuItem.addActionListener(this::funcionarioJMenuItemActionPerformed);
-        jMenu1.add(funcionarioJMenuItem);
+        usuarioJMenu.add(funcionarioJMenuItem);
 
-        menu.add(jMenu1);
+        menu.add(usuarioJMenu);
+
+        catalogoJMenu.setText("Catálogo");
+
+        servicoJMenuItem.setText("Serviços");
+        catalogoJMenu.add(servicoJMenuItem);
+
+        menu.add(catalogoJMenu);
+
+        petJMenu.setText("Pets");
+
+        petJMenuItem.setText("Gerenciar pets");
+        petJMenuItem.addActionListener(this::petJMenuItemActionPerformed);
+        petJMenu.add(petJMenuItem);
+
+        menu.add(petJMenu);
 
         setJMenuBar(menu);
 
@@ -70,6 +93,7 @@ public class PrincipalJFrame extends javax.swing.JFrame {
 
     private void clienteJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clienteJMenuItemActionPerformed
         conteudoJPanel.removeAll();
+        conteudoJPanel.setLayout(new java.awt.BorderLayout());
         conteudoJPanel.add(new ClienteJPanel());
         conteudoJPanel.setVisible(false);
         conteudoJPanel.setVisible(true);
@@ -78,10 +102,20 @@ public class PrincipalJFrame extends javax.swing.JFrame {
     private void funcionarioJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_funcionarioJMenuItemActionPerformed
         // TODO add your handling code here:
         conteudoJPanel.removeAll();
+        conteudoJPanel.setLayout(new java.awt.BorderLayout());
         conteudoJPanel.add(new FuncionarioJPanel());
         conteudoJPanel.setVisible(false);
         conteudoJPanel.setVisible(true);
     }//GEN-LAST:event_funcionarioJMenuItemActionPerformed
+
+    private void petJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_petJMenuItemActionPerformed
+        // TODO add your handling code here:
+        conteudoJPanel.removeAll();
+        conteudoJPanel.setLayout(new java.awt.BorderLayout());
+        conteudoJPanel.add(new PetJPanel());
+        conteudoJPanel.setVisible(false);
+        conteudoJPanel.setVisible(true);
+    }//GEN-LAST:event_petJMenuItemActionPerformed
 
     /**
      * @param args the command line arguments
@@ -109,10 +143,15 @@ public class PrincipalJFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton agendamentoJButton;
+    private javax.swing.JMenu catalogoJMenu;
     private javax.swing.JMenuItem clienteJMenuItem;
     private javax.swing.JPanel conteudoJPanel;
     private javax.swing.JMenuItem funcionarioJMenuItem;
-    private javax.swing.JMenu jMenu1;
     private javax.swing.JMenuBar menu;
+    private javax.swing.JMenu petJMenu;
+    private javax.swing.JMenuItem petJMenuItem;
+    private javax.swing.JMenuItem servicoJMenuItem;
+    private javax.swing.JMenu usuarioJMenu;
     // End of variables declaration//GEN-END:variables
 }

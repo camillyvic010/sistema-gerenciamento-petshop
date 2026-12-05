@@ -11,7 +11,7 @@ package br.ufmt.gerenciamentopetshop.service.dto;
 public class ServicoDTO {
     private String id;
     private String tipo;
-    private String precoBase;
+    private String valorBase;
     private String precoVariavel;
 
     public String getId() {
@@ -30,12 +30,12 @@ public class ServicoDTO {
         this.tipo = tipo;
     }
 
-    public String getPrecoBase() {
-        return precoBase;
+    public String getValorBase() {
+        return valorBase;
     }
 
-    public void setPrecoBase(String precoBase) {
-        this.precoBase = precoBase;
+    public void setValorBase(String valorBase) {
+        this.valorBase = valorBase;
     }
 
     public String getPrecoVariavel() {

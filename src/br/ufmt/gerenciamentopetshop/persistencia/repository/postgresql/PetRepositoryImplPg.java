@@ -27,7 +27,7 @@ public class PetRepositoryImplPg implements PetRepository {
         
         LocalDate dataNascimento = null;
         if (pet.getNascimento() != null && !pet.getNascimento().trim().isEmpty()) {
-        dataNascimento = LocalDate.parse(pet.getNascimento(), fmt);
+            dataNascimento = LocalDate.parse(pet.getNascimento(), fmt);
         }
         
         String sql = "INSERT INTO pet (nome, porte, especie, nascimento, cliente_id) VALUES (";

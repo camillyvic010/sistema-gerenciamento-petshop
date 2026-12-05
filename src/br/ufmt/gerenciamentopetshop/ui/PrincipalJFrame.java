@@ -43,6 +43,7 @@ public class PrincipalJFrame extends javax.swing.JFrame {
         conteudoJPanel.setLayout(new java.awt.GridBagLayout());
 
         agendamentoJButton.setText("Agendamentos");
+        agendamentoJButton.addActionListener(this::agendamentoJButtonActionPerformed);
         conteudoJPanel.add(agendamentoJButton, new java.awt.GridBagConstraints());
 
         cadastroJMenu.setText("Cadastros");
@@ -122,6 +123,23 @@ public class PrincipalJFrame extends javax.swing.JFrame {
         conteudoJPanel.setVisible(true);
     }//GEN-LAST:event_servicoJMenuItemActionPerformed
 
+    private void agendamentoJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_agendamentoJButtonActionPerformed
+        // TODO add your handling code here:
+        conteudoJPanel.removeAll();
+        conteudoJPanel.setLayout(new java.awt.BorderLayout());
+        conteudoJPanel.add(new AgendamentoJPanel());
+        conteudoJPanel.setVisible(false);
+        conteudoJPanel.setVisible(true);
+    }//GEN-LAST:event_agendamentoJButtonActionPerformed
+
+    public void voltarInicio() {
+        conteudoJPanel.removeAll();
+        conteudoJPanel.setLayout(new java.awt.GridBagLayout());
+        conteudoJPanel.add(agendamentoJButton, new java.awt.GridBagConstraints());
+        conteudoJPanel.revalidate();
+        conteudoJPanel.repaint();
+    }
+    
     /**
      * @param args the command line arguments
      */

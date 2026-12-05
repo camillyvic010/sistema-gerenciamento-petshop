@@ -68,6 +68,7 @@ public class ClienteJPanel extends javax.swing.JPanel {
         cancelarJButton = new javax.swing.JButton();
         editarJButton = new javax.swing.JButton();
         excluirJButton = new javax.swing.JButton();
+        voltarJButton = new javax.swing.JButton();
 
         idJLabel.setText("Id:");
 
@@ -130,6 +131,9 @@ public class ClienteJPanel extends javax.swing.JPanel {
         excluirJButton.setText("Excluir");
         excluirJButton.addActionListener(this::excluirJButtonActionPerformed);
 
+        voltarJButton.setText("<");
+        voltarJButton.addActionListener(this::voltarJButtonActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -166,11 +170,17 @@ public class ClienteJPanel extends javax.swing.JPanel {
                     .addComponent(excluirJButton, javax.swing.GroupLayout.Alignment.TRAILING))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(clienteJScrollPane))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(voltarJButton)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(25, 25, 25)
+                .addContainerGap()
+                .addComponent(voltarJButton)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(idJLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(idJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -199,7 +209,7 @@ public class ClienteJPanel extends javax.swing.JPanel {
                         .addComponent(editarJButton)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(excluirJButton)
-                        .addGap(0, 197, Short.MAX_VALUE))))
+                        .addGap(0, 187, Short.MAX_VALUE))))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -269,6 +279,12 @@ public class ClienteJPanel extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_excluirJButtonActionPerformed
 
+    private void voltarJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_voltarJButtonActionPerformed
+        // TODO add your handling code here:
+        PrincipalJFrame frame = (PrincipalJFrame) javax.swing.SwingUtilities.getWindowAncestor(this);
+        frame.voltarInicio();
+    }//GEN-LAST:event_voltarJButtonActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton cancelarJButton;
@@ -285,5 +301,6 @@ public class ClienteJPanel extends javax.swing.JPanel {
     private javax.swing.JButton salvarJButton;
     private javax.swing.JFormattedTextField telefoneJFormattedTextField;
     private javax.swing.JLabel telefoneJLabel;
+    private javax.swing.JButton voltarJButton;
     // End of variables declaration//GEN-END:variables
 }

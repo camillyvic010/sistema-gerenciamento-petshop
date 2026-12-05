@@ -7,6 +7,7 @@ package br.ufmt.gerenciamentopetshop.service;
 import br.ufmt.gerenciamentopetshop.service.impl.ClienteServiceImpl;
 import br.ufmt.gerenciamentopetshop.service.impl.FuncionarioServiceImpl;
 import br.ufmt.gerenciamentopetshop.service.impl.PetServiceImpl;
+import br.ufmt.gerenciamentopetshop.service.impl.ServicoServiceImpl;
 
 /**
  *
@@ -24,6 +25,10 @@ public class ServiceAbstractFactory {
     
     public static PetService criarPetService() {
         return new PetServiceImpl();
+    }
+    
+    public static ServicoService criarServicoService() {
+        return new ServicoServiceImpl();
     }
     
 }

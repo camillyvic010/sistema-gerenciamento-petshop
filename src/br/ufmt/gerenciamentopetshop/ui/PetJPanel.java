@@ -4,17 +4,49 @@
  */
 package br.ufmt.gerenciamentopetshop.ui;
 
+import br.ufmt.gerenciamentopetshop.service.PetService;
+import br.ufmt.gerenciamentopetshop.service.ServiceAbstractFactory;
+import br.ufmt.gerenciamentopetshop.service.dto.PetDTO;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author aconf
  */
 public class PetJPanel extends javax.swing.JPanel {
 
+    private PetService service = ServiceAbstractFactory.criarPetService();
+    private List<PetDTO> listaPets;
+    
     /**
      * Creates new form PetJPanel
      */
     public PetJPanel() {
         initComponents();
+        carregarTabela();
+    }
+    
+    private void carregarTabela() {
+        this.listaPets = service.buscarTodos();
+        
+        DefaultTableModel dfm = (DefaultTableModel) petJTable.getModel();
+        
+        dfm.setNumRows(0);
+        
+        for (PetDTO dto : this.listaPets) {
+            Object[] linha = new Object[6];
+            
+            linha[0] = dto.getId();
+            linha[1] = dto.getNome();
+            linha[2] = dto.getPorte();
+            linha[3] = dto.getEspecie();
+            linha[4] = dto.getNascimento();
+            linha[5] = dto.getDonoNome();
+            
+            dfm.addRow(linha);
+        }
     }
 
     /**
@@ -29,14 +61,14 @@ public class PetJPanel extends javax.swing.JPanel {
         idJLabel = new javax.swing.JLabel();
         nomeJLabel = new javax.swing.JLabel();
         idJTextField = new javax.swing.JTextField();
-        nomeJtextField = new javax.swing.JTextField();
+        nomeJTextField = new javax.swing.JTextField();
         porteJlabel = new javax.swing.JLabel();
         porteJTextField = new javax.swing.JTextField();
         especieJLabel = new javax.swing.JLabel();
         nascimentoJLabel = new javax.swing.JLabel();
-        donoJLabel = new javax.swing.JLabel();
+        donoIdJLabel = new javax.swing.JLabel();
         especieJTextField = new javax.swing.JTextField();
-        donoJtextField = new javax.swing.JTextField();
+        donoIdJTextField = new javax.swing.JTextField();
         nascimentoJFormattedTextField = new javax.swing.JFormattedTextField();
         salvarJButton = new javax.swing.JButton();
         cancelarJButton = new javax.swing.JButton();
@@ -59,7 +91,7 @@ public class PetJPanel extends javax.swing.JPanel {
 
         nascimentoJLabel.setText("Nascimento");
 
-        donoJLabel.setText("Id Dono:");
+        donoIdJLabel.setText("Id Dono:");
 
         try {
             nascimentoJFormattedTextField.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("##/##/####")));
@@ -68,8 +100,10 @@ public class PetJPanel extends javax.swing.JPanel {
         }
 
         salvarJButton.setText("Salvar");
+        salvarJButton.addActionListener(this::salvarJButtonActionPerformed);
 
         cancelarJButton.setText("Cancelar");
+        cancelarJButton.addActionListener(this::cancelarJButtonActionPerformed);
 
         petJTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -100,8 +134,10 @@ public class PetJPanel extends javax.swing.JPanel {
         petJScrollPane.setViewportView(petJTable);
 
         editarJButton.setText("Editar");
+        editarJButton.addActionListener(this::editarJButtonActionPerformed);
 
         excluirJButton.setText("Excluir");
+        excluirJButton.addActionListener(this::excluirJButtonActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -116,7 +152,7 @@ public class PetJPanel extends javax.swing.JPanel {
                             .addComponent(idJLabel))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(nomeJtextField, javax.swing.GroupLayout.DEFAULT_SIZE, 238, Short.MAX_VALUE)
+                            .addComponent(nomeJTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 238, Short.MAX_VALUE)
                             .addComponent(idJTextField)))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(6, 6, 6)
@@ -132,12 +168,12 @@ public class PetJPanel extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(especieJLabel)
-                    .addComponent(donoJLabel)
+                    .addComponent(donoIdJLabel)
                     .addComponent(nascimentoJLabel))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(especieJTextField)
-                    .addComponent(donoJtextField)
+                    .addComponent(donoIdJTextField)
                     .addComponent(nascimentoJFormattedTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 238, Short.MAX_VALUE))
                 .addGap(50, 50, 50))
             .addGroup(layout.createSequentialGroup()
@@ -161,15 +197,15 @@ public class PetJPanel extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(nomeJLabel)
-                    .addComponent(nomeJtextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(nomeJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(nascimentoJLabel)
                     .addComponent(nascimentoJFormattedTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(porteJlabel)
                     .addComponent(porteJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(donoJLabel)
-                    .addComponent(donoJtextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(donoIdJLabel)
+                    .addComponent(donoIdJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(salvarJButton)
@@ -189,11 +225,79 @@ public class PetJPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_idJTextFieldActionPerformed
 
+    private void salvarJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_salvarJButtonActionPerformed
+        // TODO add your handling code here:
+        PetDTO dto = new PetDTO();
+        dto.setNascimento(nascimentoJFormattedTextField.getText());
+        dto.setId(idJTextField.getText());
+        dto.setNome(nomeJTextField.getText());
+        dto.setPorte(porteJTextField.getText());
+        dto.setEspecie(especieJTextField.getText());
+        dto.setDonoId(donoIdJTextField.getText());
+        try {
+            service.salvar(dto);
+            JOptionPane.showMessageDialog(this, "Salvo com Sucesso!!!!");
+            cancelarJButtonActionPerformed(evt);
+            carregarTabela();
+        } catch (RuntimeException erro) {
+            JOptionPane.showMessageDialog(this, erro.getMessage());
+            erro.printStackTrace();
+        }
+    }//GEN-LAST:event_salvarJButtonActionPerformed
+
+    private void editarJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editarJButtonActionPerformed
+        // TODO add your handling code here:
+        int qtdlinhas = petJTable.getSelectedRowCount();
+        if(qtdlinhas == 1) {
+            int linha = petJTable.getSelectedRow();
+            idJTextField.setText(petJTable.getValueAt(linha, 0) + "");
+            nomeJTextField.setText(petJTable.getValueAt(linha, 1) + "");
+            porteJTextField.setText(petJTable.getValueAt(linha, 2) + "");
+            especieJTextField.setText(petJTable.getValueAt(linha, 3) + "");
+            nascimentoJFormattedTextField.setText(petJTable.getValueAt(linha, 4) + "");
+            donoIdJTextField.setText(this.listaPets.get(linha).getDonoId());
+            
+        } else {
+            if (qtdlinhas == 0) {
+                JOptionPane.showMessageDialog(this, "Selecione pelo menos um registro.");
+            } else {
+                JOptionPane.showMessageDialog(this, "Selecione apenas um registro.");
+            }
+        }
+        
+    }//GEN-LAST:event_editarJButtonActionPerformed
+
+    private void cancelarJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelarJButtonActionPerformed
+        // TODO add your handling code here:
+        idJTextField.setText("");
+        nomeJTextField.setText("");
+        nascimentoJFormattedTextField.setValue(null);
+        porteJTextField.setText("");
+        especieJTextField.setText("");
+        donoIdJTextField.setText("");
+    }//GEN-LAST:event_cancelarJButtonActionPerformed
+
+    private void excluirJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_excluirJButtonActionPerformed
+        // TODO add your handling code here:
+        int qtdlinhas = petJTable.getSelectedRowCount();
+        if(qtdlinhas > 0) {
+            int[] linhas = petJTable.getSelectedRows();
+            for (int i = 0; i < linhas.length; i++) {
+                String id = petJTable.getValueAt(linhas[i], 0) + "";
+                service.deletar(id);
+            }
+            JOptionPane.showMessageDialog(this, "Deletado com sucesso!");
+            carregarTabela();
+        } else {
+            JOptionPane.showMessageDialog(this, "Selecione pelo menos um registro.");
+        }
+    }//GEN-LAST:event_excluirJButtonActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton cancelarJButton;
-    private javax.swing.JLabel donoJLabel;
-    private javax.swing.JTextField donoJtextField;
+    private javax.swing.JLabel donoIdJLabel;
+    private javax.swing.JTextField donoIdJTextField;
     private javax.swing.JButton editarJButton;
     private javax.swing.JLabel especieJLabel;
     private javax.swing.JTextField especieJTextField;
@@ -203,7 +307,7 @@ public class PetJPanel extends javax.swing.JPanel {
     private javax.swing.JFormattedTextField nascimentoJFormattedTextField;
     private javax.swing.JLabel nascimentoJLabel;
     private javax.swing.JLabel nomeJLabel;
-    private javax.swing.JTextField nomeJtextField;
+    private javax.swing.JTextField nomeJTextField;
     private javax.swing.JScrollPane petJScrollPane;
     private javax.swing.JTable petJTable;
     private javax.swing.JTextField porteJTextField;

@@ -26,7 +26,7 @@
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                          <Component id="nomeJtextField" pref="238" max="32767" attributes="0"/>
+                          <Component id="nomeJTextField" pref="238" max="32767" attributes="0"/>
                           <Component id="idJTextField" max="32767" attributes="0"/>
                       </Group>
                   </Group>
@@ -48,13 +48,13 @@
               <EmptySpace max="32767" attributes="0"/>
               <Group type="103" groupAlignment="1" attributes="0">
                   <Component id="especieJLabel" alignment="1" min="-2" max="-2" attributes="0"/>
-                  <Component id="donoJLabel" min="-2" max="-2" attributes="0"/>
+                  <Component id="donoIdJLabel" min="-2" max="-2" attributes="0"/>
                   <Component id="nascimentoJLabel" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" max="-2" attributes="0">
                   <Component id="especieJTextField" max="32767" attributes="0"/>
-                  <Component id="donoJtextField" max="32767" attributes="0"/>
+                  <Component id="donoIdJTextField" max="32767" attributes="0"/>
                   <Component id="nascimentoJFormattedTextField" alignment="0" pref="238" max="32767" attributes="0"/>
               </Group>
               <EmptySpace min="-2" pref="50" max="-2" attributes="0"/>
@@ -84,7 +84,7 @@
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="nomeJLabel" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="nomeJtextField" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="nomeJTextField" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="nascimentoJLabel" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="nascimentoJFormattedTextField" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
@@ -92,8 +92,8 @@
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="porteJlabel" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="porteJTextField" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="donoJLabel" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="donoJtextField" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="donoIdJLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="donoIdJTextField" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
@@ -134,7 +134,7 @@
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="idJTextFieldActionPerformed"/>
       </Events>
     </Component>
-    <Component class="javax.swing.JTextField" name="nomeJtextField">
+    <Component class="javax.swing.JTextField" name="nomeJTextField">
     </Component>
     <Component class="javax.swing.JLabel" name="porteJlabel">
       <Properties>
@@ -153,14 +153,14 @@
         <Property name="text" type="java.lang.String" value="Nascimento"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JLabel" name="donoJLabel">
+    <Component class="javax.swing.JLabel" name="donoIdJLabel">
       <Properties>
         <Property name="text" type="java.lang.String" value="Id Dono:"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="especieJTextField">
     </Component>
-    <Component class="javax.swing.JTextField" name="donoJtextField">
+    <Component class="javax.swing.JTextField" name="donoIdJTextField">
     </Component>
     <Component class="javax.swing.JFormattedTextField" name="nascimentoJFormattedTextField">
       <Properties>
@@ -173,11 +173,17 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="Salvar"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="salvarJButtonActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="cancelarJButton">
       <Properties>
         <Property name="text" type="java.lang.String" value="Cancelar"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cancelarJButtonActionPerformed"/>
+      </Events>
     </Component>
     <Container class="javax.swing.JScrollPane" name="petJScrollPane">
 
@@ -240,11 +246,17 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="Editar"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="editarJButtonActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="excluirJButton">
       <Properties>
         <Property name="text" type="java.lang.String" value="Excluir"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="excluirJButtonActionPerformed"/>
+      </Events>
     </Component>
   </SubComponents>
 </Form>

@@ -238,7 +238,11 @@ public class FuncionarioJPanel extends javax.swing.JPanel {
             telefoneJFormattedTextField.setText(funcionarioJTable.getValueAt(linha, 2) + "");
             cargoJTextField.setText(funcionarioJTable.getValueAt(linha, 3) + "");
         } else {
-            JOptionPane.showMessageDialog(this, "Selecione apenas um registro.");
+            if (qtdlinhas == 0) {
+                JOptionPane.showMessageDialog(this, "Selecione pelo menos um registro.");
+            } else {
+                JOptionPane.showMessageDialog(this, "Selecione apenas um registro.");
+            }
         }
         
     }//GEN-LAST:event_editarJButtonActionPerformed

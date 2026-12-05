@@ -10,6 +10,8 @@ import br.ufmt.gerenciamentopetshop.persistencia.repository.PetRepository;
 import java.util.List;
 import java.sql.ResultSet;
 import java.util.ArrayList;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 /**
  *
@@ -17,15 +19,22 @@ import java.util.ArrayList;
  */
 public class PetRepositoryImplPg implements PetRepository {
 
+    private final DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     public BancoDados banco = new BancoDados();
     
     @Override
     public void inserir(Pet pet) {
+        
+        LocalDate dataNascimento = null;
+        if (pet.getNascimento() != null && !pet.getNascimento().trim().isEmpty()) {
+        dataNascimento = LocalDate.parse(pet.getNascimento(), fmt);
+        }
+        
         String sql = "INSERT INTO pet (nome, porte, especie, nascimento, cliente_id) VALUES (";
         sql = sql + "'" + pet.getNome() + "', ";
         sql = sql + "'" + pet.getPorte() + "', ";
         sql = sql + "'" + pet.getEspecie() + "', ";
-        sql = sql + (pet.getNascimento() == null ? "NULL, " : "'" + pet.getNascimento() + "', ");
+        sql = sql + (dataNascimento == null ? "NULL, " : "'" + dataNascimento + "', ");
         sql = sql + pet.getDono().getId() + ");";
         System.out.println(sql);
         try {
@@ -53,10 +62,9 @@ public class PetRepositoryImplPg implements PetRepository {
                 p.setPorte(rs.getString("porte"));
                 p.setEspecie(rs.getString("especie"));
                 p.setId(rs.getInt("id"));
-                java.sql.Date dataSql = rs.getDate("nascimento");
-                if (dataSql != null) {
-                    java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
-                    p.setNascimento(sdf.format(dataSql));
+                LocalDate data = rs.getObject("nascimento", LocalDate.class);
+                if (data != null) {
+                    p.setNascimento(data.format(fmt));
                 } else {
                     p.setNascimento("");
                 }
@@ -80,17 +88,13 @@ public class PetRepositoryImplPg implements PetRepository {
 
     @Override
     public void alterar(Pet pet) {
-        java.sql.Date dataSql = null;
+        LocalDate dataNascimento = null;
         if (pet.getNascimento() != null && !pet.getNascimento().trim().isEmpty()) {
-            java.time.LocalDate ld = java.time.LocalDate.parse(
-                pet.getNascimento(),
-                java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")
-            );
-            dataSql = java.sql.Date.valueOf(ld);
+            dataNascimento = LocalDate.parse(pet.getNascimento(), fmt);
         }
     
         String sql = "UPDATE pet SET nome = ?, porte = ?, especie = ?, nascimento = ?, cliente_id = ? WHERE id = ?;";
-        banco.executarSql(sql, pet.getNome(), pet.getPorte(), pet.getEspecie(), dataSql, pet.getDono().getId(), pet.getId());
+        banco.executarSql(sql, pet.getNome(), pet.getPorte(), pet.getEspecie(), dataNascimento, pet.getDono().getId(), pet.getId());
     }
 
     @Override

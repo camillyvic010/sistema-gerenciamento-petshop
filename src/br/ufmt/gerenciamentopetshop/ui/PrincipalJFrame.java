@@ -31,13 +31,12 @@ public class PrincipalJFrame extends javax.swing.JFrame {
         conteudoJPanel = new javax.swing.JPanel();
         agendamentoJButton = new javax.swing.JButton();
         menu = new javax.swing.JMenuBar();
-        usuarioJMenu = new javax.swing.JMenu();
+        cadastroJMenu = new javax.swing.JMenu();
         clienteJMenuItem = new javax.swing.JMenuItem();
         funcionarioJMenuItem = new javax.swing.JMenuItem();
+        petJMenuItem = new javax.swing.JMenuItem();
         catalogoJMenu = new javax.swing.JMenu();
         servicoJMenuItem = new javax.swing.JMenuItem();
-        petJMenu = new javax.swing.JMenu();
-        petJMenuItem = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -46,17 +45,21 @@ public class PrincipalJFrame extends javax.swing.JFrame {
         agendamentoJButton.setText("Agendamentos");
         conteudoJPanel.add(agendamentoJButton, new java.awt.GridBagConstraints());
 
-        usuarioJMenu.setText("Usuário");
+        cadastroJMenu.setText("Cadastros");
 
         clienteJMenuItem.setText("Cliente");
         clienteJMenuItem.addActionListener(this::clienteJMenuItemActionPerformed);
-        usuarioJMenu.add(clienteJMenuItem);
+        cadastroJMenu.add(clienteJMenuItem);
 
         funcionarioJMenuItem.setText("Funcionário");
         funcionarioJMenuItem.addActionListener(this::funcionarioJMenuItemActionPerformed);
-        usuarioJMenu.add(funcionarioJMenuItem);
+        cadastroJMenu.add(funcionarioJMenuItem);
 
-        menu.add(usuarioJMenu);
+        petJMenuItem.setText("Pet");
+        petJMenuItem.addActionListener(this::petJMenuItemActionPerformed);
+        cadastroJMenu.add(petJMenuItem);
+
+        menu.add(cadastroJMenu);
 
         catalogoJMenu.setText("Catálogo");
 
@@ -64,14 +67,6 @@ public class PrincipalJFrame extends javax.swing.JFrame {
         catalogoJMenu.add(servicoJMenuItem);
 
         menu.add(catalogoJMenu);
-
-        petJMenu.setText("Pets");
-
-        petJMenuItem.setText("Gerenciar pets");
-        petJMenuItem.addActionListener(this::petJMenuItemActionPerformed);
-        petJMenu.add(petJMenuItem);
-
-        menu.add(petJMenu);
 
         setJMenuBar(menu);
 
@@ -144,14 +139,13 @@ public class PrincipalJFrame extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton agendamentoJButton;
+    private javax.swing.JMenu cadastroJMenu;
     private javax.swing.JMenu catalogoJMenu;
     private javax.swing.JMenuItem clienteJMenuItem;
     private javax.swing.JPanel conteudoJPanel;
     private javax.swing.JMenuItem funcionarioJMenuItem;
     private javax.swing.JMenuBar menu;
-    private javax.swing.JMenu petJMenu;
     private javax.swing.JMenuItem petJMenuItem;
     private javax.swing.JMenuItem servicoJMenuItem;
-    private javax.swing.JMenu usuarioJMenu;
     // End of variables declaration//GEN-END:variables
 }

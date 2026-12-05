@@ -26,8 +26,8 @@ public class PetServiceImpl implements PetService {
             throw new RuntimeException("O campo nome não pode estar vazio");
         } 
         
-        if(dto.getPorte() == null || dto.getPorte().equals("")) {
-            throw new RuntimeException("O campo porte não pode estar vazio");
+        if(dto.getPorte() == null || dto.getPorte().equals("S")) {
+            throw new RuntimeException("Selecione o porte do pet");
         }
         
         if(dto.getEspecie() == null || dto.getEspecie().equals("")) {

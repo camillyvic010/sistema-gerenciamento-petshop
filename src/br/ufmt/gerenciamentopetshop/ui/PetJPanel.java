@@ -63,7 +63,6 @@ public class PetJPanel extends javax.swing.JPanel {
         idJTextField = new javax.swing.JTextField();
         nomeJTextField = new javax.swing.JTextField();
         porteJlabel = new javax.swing.JLabel();
-        porteJTextField = new javax.swing.JTextField();
         especieJLabel = new javax.swing.JLabel();
         nascimentoJLabel = new javax.swing.JLabel();
         donoIdJLabel = new javax.swing.JLabel();
@@ -76,6 +75,7 @@ public class PetJPanel extends javax.swing.JPanel {
         petJTable = new javax.swing.JTable();
         editarJButton = new javax.swing.JButton();
         excluirJButton = new javax.swing.JButton();
+        porteJComboBox = new javax.swing.JComboBox<>();
 
         idJLabel.setText("Id:");
 
@@ -141,6 +141,8 @@ public class PetJPanel extends javax.swing.JPanel {
         excluirJButton.setText("Excluir");
         excluirJButton.addActionListener(this::excluirJButtonActionPerformed);
 
+        porteJComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecione...", "P - Pequeno", "M - Médio", "G - Grande" }));
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -166,7 +168,9 @@ public class PetJPanel extends javax.swing.JPanel {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(cancelarJButton)
                                 .addGap(0, 84, Short.MAX_VALUE))
-                            .addComponent(porteJTextField))))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(porteJComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(3, 3, 3)
@@ -210,9 +214,9 @@ public class PetJPanel extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(porteJlabel)
-                    .addComponent(porteJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(donoIdJLabel)
-                    .addComponent(donoIdJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(donoIdJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(porteJComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(salvarJButton)
@@ -235,12 +239,14 @@ public class PetJPanel extends javax.swing.JPanel {
     private void salvarJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_salvarJButtonActionPerformed
         // TODO add your handling code here:
         PetDTO dto = new PetDTO();
+        
         dto.setNascimento(nascimentoJFormattedTextField.getText());
         dto.setId(idJTextField.getText());
         dto.setNome(nomeJTextField.getText());
-        dto.setPorte(porteJTextField.getText());
         dto.setEspecie(especieJTextField.getText());
         dto.setDonoId(donoIdJTextField.getText());
+        dto.setPorte(porteJComboBox.getSelectedItem().toString().substring(0, 1));
+        
         try {
             service.salvar(dto);
             JOptionPane.showMessageDialog(this, "Salvo com Sucesso!!!!");
@@ -259,7 +265,16 @@ public class PetJPanel extends javax.swing.JPanel {
             int linha = petJTable.getSelectedRow();
             idJTextField.setText(petJTable.getValueAt(linha, 0) + "");
             nomeJTextField.setText(petJTable.getValueAt(linha, 1) + "");
-            porteJTextField.setText(petJTable.getValueAt(linha, 2) + "");
+            String porteTabela = petJTable.getValueAt(linha, 2).toString();
+            if (porteTabela.equalsIgnoreCase("P")) {
+                porteJComboBox.setSelectedItem("P - Pequeno");
+            } else if (porteTabela.equalsIgnoreCase("M")) {
+                porteJComboBox.setSelectedItem("M - Médio");
+            } else if (porteTabela.equalsIgnoreCase("G")) {
+                porteJComboBox.setSelectedItem("G - Grande");
+            } else {
+                porteJComboBox.setSelectedIndex(0);
+            }
             especieJTextField.setText(petJTable.getValueAt(linha, 3) + "");
             nascimentoJFormattedTextField.setText(petJTable.getValueAt(linha, 4) + "");
             donoIdJTextField.setText(this.listaPets.get(linha).getDonoId());
@@ -279,7 +294,7 @@ public class PetJPanel extends javax.swing.JPanel {
         idJTextField.setText("");
         nomeJTextField.setText("");
         nascimentoJFormattedTextField.setValue(null);
-        porteJTextField.setText("");
+        porteJComboBox.setSelectedIndex(0);
         especieJTextField.setText("");
         donoIdJTextField.setText("");
     }//GEN-LAST:event_cancelarJButtonActionPerformed
@@ -321,7 +336,7 @@ public class PetJPanel extends javax.swing.JPanel {
     private javax.swing.JTextField nomeJTextField;
     private javax.swing.JScrollPane petJScrollPane;
     private javax.swing.JTable petJTable;
-    private javax.swing.JTextField porteJTextField;
+    private javax.swing.JComboBox<String> porteJComboBox;
     private javax.swing.JLabel porteJlabel;
     private javax.swing.JButton salvarJButton;
     // End of variables declaration//GEN-END:variables

@@ -41,7 +41,10 @@
                               <Component id="cancelarJButton" min="-2" max="-2" attributes="0"/>
                               <EmptySpace min="0" pref="84" max="32767" attributes="0"/>
                           </Group>
-                          <Component id="porteJTextField" max="32767" attributes="0"/>
+                          <Group type="102" attributes="0">
+                              <Component id="porteJComboBox" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="32767" attributes="0"/>
+                          </Group>
                       </Group>
                   </Group>
               </Group>
@@ -99,9 +102,9 @@
               <EmptySpace min="-2" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="porteJlabel" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="porteJTextField" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="donoIdJLabel" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="donoIdJTextField" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="porteJComboBox" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="unrelated" min="-2" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
@@ -148,8 +151,6 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="Porte:"/>
       </Properties>
-    </Component>
-    <Component class="javax.swing.JTextField" name="porteJTextField">
     </Component>
     <Component class="javax.swing.JLabel" name="especieJLabel">
       <Properties>
@@ -268,6 +269,21 @@
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="excluirJButtonActionPerformed"/>
       </Events>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="porteJComboBox">
+      <Properties>
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+          <StringArray count="4">
+            <StringItem index="0" value="Selecione..."/>
+            <StringItem index="1" value="P - Pequeno"/>
+            <StringItem index="2" value="M - M&#xe9;dio"/>
+            <StringItem index="3" value="G - Grande"/>
+          </StringArray>
+        </Property>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+      </AuxValues>
     </Component>
   </SubComponents>
 </Form>

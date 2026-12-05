@@ -10,7 +10,7 @@ package br.ufmt.gerenciamentopetshop.persistencia.entidade;
  */
 public class Servico extends EntidadeBase {
     private String tipo;
-    private float valorBasef;
+    private float valorBase;
     private boolean precoVariavel;
 
     public String getTipo() {
@@ -21,12 +21,12 @@ public class Servico extends EntidadeBase {
         this.tipo = tipo;
     }
 
-    public float getValorBasef() {
-        return valorBasef;
+    public float getValorBase() {
+        return valorBase;
     }
 
-    public void setValorBasef(float valorBasef) {
-        this.valorBasef = valorBasef;
+    public void setValorBase(float valorBase) {
+        this.valorBase = valorBase;
     }
 
     public boolean isPrecoVariavel() {

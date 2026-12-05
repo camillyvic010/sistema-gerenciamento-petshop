@@ -64,6 +64,7 @@ public class PrincipalJFrame extends javax.swing.JFrame {
         catalogoJMenu.setText("Catálogo");
 
         servicoJMenuItem.setText("Serviços");
+        servicoJMenuItem.addActionListener(this::servicoJMenuItemActionPerformed);
         catalogoJMenu.add(servicoJMenuItem);
 
         menu.add(catalogoJMenu);
@@ -111,6 +112,15 @@ public class PrincipalJFrame extends javax.swing.JFrame {
         conteudoJPanel.setVisible(false);
         conteudoJPanel.setVisible(true);
     }//GEN-LAST:event_petJMenuItemActionPerformed
+
+    private void servicoJMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_servicoJMenuItemActionPerformed
+        // TODO add your handling code here:
+        conteudoJPanel.removeAll();
+        conteudoJPanel.setLayout(new java.awt.BorderLayout());
+        conteudoJPanel.add(new ServicoJPanel());
+        conteudoJPanel.setVisible(false);
+        conteudoJPanel.setVisible(true);
+    }//GEN-LAST:event_servicoJMenuItemActionPerformed
 
     /**
      * @param args the command line arguments

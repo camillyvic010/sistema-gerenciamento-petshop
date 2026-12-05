@@ -10,6 +10,10 @@ import br.ufmt.gerenciamentopetshop.persistencia.repository.PetRepository;
 import br.ufmt.gerenciamentopetshop.persistencia.repository.RepositoryAbstractFactory;
 import br.ufmt.gerenciamentopetshop.service.PetService;
 import br.ufmt.gerenciamentopetshop.service.dto.PetDTO;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,7 +41,17 @@ public class PetServiceImpl implements PetService {
         if(dto.getDonoId() == null || dto.getDonoId().equals("")) {
             throw new RuntimeException("O campo Id do dono não pode estar vazio");
         }
-                
+        
+        if(dto.getNascimento() != null && !dto.getNascimento().equals("  /  /    ") && !dto.getNascimento().trim().isEmpty()) {
+            try {
+                DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/uuuu")
+                        .withResolverStyle(ResolverStyle.STRICT);
+                LocalDate.parse(dto.getNascimento(), fmt);
+            } catch (DateTimeParseException e) {
+                throw new RuntimeException("Data inválida!");
+            }
+        }
+            
         try {
             int id = Integer.parseInt(dto.getDonoId().trim());
             if (id < 1) {
@@ -82,10 +96,9 @@ public class PetServiceImpl implements PetService {
         dto.setNascimento(p.getNascimento());
         dto.setId(p.getId() + "");
         
-        if (p.getDono() != null) {
-            dto.setDonoId(String.valueOf(p.getDono().getId()));
-            dto.setDonoNome(p.getDono().getNome());
-        }
+        
+        dto.setDonoId(String.valueOf(p.getDono().getId()));
+        dto.setDonoNome(p.getDono().getNome());
         
         return dto;
     }

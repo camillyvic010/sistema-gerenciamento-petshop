@@ -4,17 +4,45 @@
  */
 package br.ufmt.gerenciamentopetshop.ui;
 
+import br.ufmt.gerenciamentopetshop.service.ServiceAbstractFactory;
+import br.ufmt.gerenciamentopetshop.service.ServicoService;
+import br.ufmt.gerenciamentopetshop.service.dto.ServicoDTO;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author aconf
  */
 public class ServicoJPanel extends javax.swing.JPanel {
 
+    private ServicoService service = ServiceAbstractFactory.criarServicoService();
     /**
      * Creates new form ServicoJPanel
      */
     public ServicoJPanel() {
         initComponents();
+        carregarTabela();
+    }
+    
+    private void carregarTabela() {
+        List<ServicoDTO> lista = service.buscarTodos();
+        
+        DefaultTableModel dfm = (DefaultTableModel) servicoJTable.getModel();
+        
+        dfm.setNumRows(0);
+        
+        for (ServicoDTO dto : lista) {
+            Object[] linha = new Object[4];
+            
+            linha[0] = dto.getId();
+            linha[1] = dto.getTipo();
+            linha[2] = dto.getValorBase();
+            linha[3] = dto.getPrecoVariavel();
+            
+            dfm.addRow(linha);
+        }
     }
 
     /**
@@ -30,8 +58,7 @@ public class ServicoJPanel extends javax.swing.JPanel {
         idJTextField = new javax.swing.JTextField();
         tipoJLabel = new javax.swing.JLabel();
         tipoJTextField = new javax.swing.JTextField();
-        valorJLabel = new javax.swing.JLabel();
-        valorJTextField = new javax.swing.JTextField();
+        valorBaseJLabel = new javax.swing.JLabel();
         precoVariavelJLabel = new javax.swing.JLabel();
         precoVariavelJComboBox = new javax.swing.JComboBox<>();
         salvarJbutton = new javax.swing.JButton();
@@ -40,6 +67,7 @@ public class ServicoJPanel extends javax.swing.JPanel {
         servicoJTable = new javax.swing.JTable();
         editarJButton = new javax.swing.JButton();
         excluirJButton = new javax.swing.JButton();
+        valorBaseJTextField = new javax.swing.JTextField();
 
         idJLabel.setText("Id:");
 
@@ -48,15 +76,17 @@ public class ServicoJPanel extends javax.swing.JPanel {
 
         tipoJLabel.setText("Tipo:");
 
-        valorJLabel.setText("Valor:");
+        valorBaseJLabel.setText("Valor Base:");
 
         precoVariavelJLabel.setText("Preço Variável:");
 
-        precoVariavelJComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecione...", "S - Sim", "N - Não" }));
+        precoVariavelJComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecione...", "Sim", "Não" }));
 
         salvarJbutton.setText("Salvar");
+        salvarJbutton.addActionListener(this::salvarJbuttonActionPerformed);
 
         cancelarJButton.setText("Cancelar");
+        cancelarJButton.addActionListener(this::cancelarJButtonActionPerformed);
 
         servicoJTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -90,8 +120,16 @@ public class ServicoJPanel extends javax.swing.JPanel {
         }
 
         editarJButton.setText("Editar");
+        editarJButton.addActionListener(this::editarJButtonActionPerformed);
 
         excluirJButton.setText("Excluir");
+        excluirJButton.addActionListener(this::excluirJButtonActionPerformed);
+
+        valorBaseJTextField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                valorBaseJTextFieldKeyReleased(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -103,17 +141,17 @@ public class ServicoJPanel extends javax.swing.JPanel {
                     .addComponent(precoVariavelJLabel)
                     .addComponent(idJLabel)
                     .addComponent(tipoJLabel)
-                    .addComponent(valorJLabel))
+                    .addComponent(valorBaseJLabel))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(salvarJbutton)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(cancelarJButton))
-                    .addComponent(valorJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(idJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(tipoJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(precoVariavelJComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(idJTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 245, Short.MAX_VALUE)
+                    .addComponent(tipoJTextField, javax.swing.GroupLayout.DEFAULT_SIZE, 245, Short.MAX_VALUE)
+                    .addComponent(precoVariavelJComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(valorBaseJTextField))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
                 .addGap(17, 17, 17)
@@ -136,8 +174,8 @@ public class ServicoJPanel extends javax.swing.JPanel {
                     .addComponent(tipoJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(valorJLabel)
-                    .addComponent(valorJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(valorBaseJLabel)
+                    .addComponent(valorBaseJTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(precoVariavelJLabel)
@@ -152,9 +190,86 @@ public class ServicoJPanel extends javax.swing.JPanel {
                         .addComponent(editarJButton)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(excluirJButton))
-                    .addComponent(servicoJScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 273, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(servicoJScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 273, Short.MAX_VALUE)))
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void salvarJbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_salvarJbuttonActionPerformed
+        // TODO add your handling code here:
+        ServicoDTO dto = new ServicoDTO();
+        dto.setTipo(tipoJTextField.getText());
+        dto.setId(idJTextField.getText());
+        dto.setValorBase(valorBaseJTextField.getText());
+        dto.setPrecoVariavel(precoVariavelJComboBox.getSelectedItem().toString());
+        try {
+            service.salvar(dto);
+            JOptionPane.showMessageDialog(this, "Salvo com Sucesso!!!!");
+            cancelarJButtonActionPerformed(evt);
+            carregarTabela();
+        } catch (RuntimeException erro) {
+            JOptionPane.showMessageDialog(this, erro.getMessage());
+            erro.printStackTrace();
+        }
+    }//GEN-LAST:event_salvarJbuttonActionPerformed
+
+    private void cancelarJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelarJButtonActionPerformed
+        // TODO add your handling code here:
+        tipoJTextField.setText("");
+        idJTextField.setText("");
+        valorBaseJTextField.setText("");
+        precoVariavelJComboBox.setSelectedIndex(0);
+        
+    }//GEN-LAST:event_cancelarJButtonActionPerformed
+
+    private void editarJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_editarJButtonActionPerformed
+        // TODO add your handling code here:
+        int qtdlinhas = servicoJTable.getSelectedRowCount();
+        if(qtdlinhas == 1) {
+            int linha = servicoJTable.getSelectedRow();
+            idJTextField.setText(servicoJTable.getValueAt(linha, 0) + "");
+            tipoJTextField.setText(servicoJTable.getValueAt(linha, 1) + "");
+            valorBaseJTextField.setText(servicoJTable.getValueAt(linha, 2) + "");
+            
+            String precoVariavel = servicoJTable.getValueAt(linha, 3).toString();
+            precoVariavelJComboBox.setSelectedItem(precoVariavel);
+        } else {
+            if (qtdlinhas == 0) {
+                JOptionPane.showMessageDialog(this, "Selecione pelo menos um registro.");
+            } else {
+                JOptionPane.showMessageDialog(this, "Selecione apenas um registro.");
+            }
+        }
+    }//GEN-LAST:event_editarJButtonActionPerformed
+
+    private void excluirJButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_excluirJButtonActionPerformed
+        // TODO add your handling code here:
+        int qtdlinhas = servicoJTable.getSelectedRowCount();
+        if(qtdlinhas > 0) {
+            int[] linhas = servicoJTable.getSelectedRows();
+            for (int i = 0; i < linhas.length; i++) {
+                String id = servicoJTable.getValueAt(linhas[i], 0) + "";
+                service.deletar(id);
+            }
+            JOptionPane.showMessageDialog(this, "Deletado com sucesso!");
+            carregarTabela();
+        } else {
+            JOptionPane.showMessageDialog(this, "Selecione pelo menos um registro.");
+        }
+    }//GEN-LAST:event_excluirJButtonActionPerformed
+
+    private void valorBaseJTextFieldKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_valorBaseJTextFieldKeyReleased
+        // TODO add your handling code here:
+        String digitos = valorBaseJTextField.getText().replaceAll("[^0-9]", "");
+    
+        if (digitos.isEmpty()) {
+            valorBaseJTextField.setText("");
+            return;
+        }
+
+        double valor = Double.parseDouble(digitos) / 100.0;
+        java.text.DecimalFormat df = new java.text.DecimalFormat("#,##0.00");
+        valorBaseJTextField.setText(df.format(valor));
+    }//GEN-LAST:event_valorBaseJTextFieldKeyReleased
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -170,7 +285,7 @@ public class ServicoJPanel extends javax.swing.JPanel {
     private javax.swing.JTable servicoJTable;
     private javax.swing.JLabel tipoJLabel;
     private javax.swing.JTextField tipoJTextField;
-    private javax.swing.JLabel valorJLabel;
-    private javax.swing.JTextField valorJTextField;
+    private javax.swing.JLabel valorBaseJLabel;
+    private javax.swing.JTextField valorBaseJTextField;
     // End of variables declaration//GEN-END:variables
 }
